@@ -1,0 +1,13 @@
+clusterName: prod
+talosVersion: v1.14.8
+kubernetesVersion: v1.37.1
+# Host name or address only: minos adds https:// and port 6443.
+clusterEndpoint: k8s.example.com
+clusterDomain: cluster.local
+podSubnets:
+  - 10.244.0.0/16
+serviceSubnets:
+  - 10.96.0.0/12
+
+# Read only by patches/all/node-ip.yaml.tpl.
+nodeSubnet: 192.0.2.0/24

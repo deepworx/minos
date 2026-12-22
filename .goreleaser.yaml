@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=https://goreleaser.com/static/schema.json
+version: 2
+
+project_name: minos
+
+before:
+  hooks:
+    - ./scripts/third-party-notices.sh
+
+builds:
+  - main: ./cmd/minos
+    env:
+      - CGO_ENABLED=0
+    flags:
+      - -trimpath
+    goos: [linux, darwin]
+    goarch: [amd64, arm64]
+
+archives:
+  - formats: [tar.gz]
+    name_template: "{{ .ProjectName }}_{{ .Version }}_{{ .Os }}_{{ .Arch }}"
+    # This list replaces the default files.
+    files:
+      - LICENSE
+      - README.md
+      - third_party/talhelper/LICENSE
+      - third_party/licenses/**
+
+# release-please writes the notes and creates the draft and the tag.
+# GoReleaser uploads into that draft and then publishes it.
+changelog:
+  disable: true
+release:
+  draft: false
+  use_existing_draft: true
+  mode: keep-existing

@@ -1,0 +1,11 @@
+nodes:
+  - hostname: cp-1
+    address: 192.0.2.11
+    role: controlplane
+    machineUUID: 00000000-0000-0000-0000-000000000011
+  - hostname: worker-1
+    address: 192.0.2.21
+    role: worker
+    machineUUID: 00000000-0000-0000-0000-000000000021
+installer:
+  secureBoot: false

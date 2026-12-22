@@ -1,0 +1,5 @@
+# The address k8s.example.com resolves to. The control planes share it.
+apiVersion: v1alpha1
+kind: Layer2VIPConfig
+name: 192.0.2.10
+link: enp1s0

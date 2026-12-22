@@ -1,0 +1,20 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended",
+    "helpers:pinGitHubActionDigestsToSemver",
+    ":semanticCommitTypeAll(chore)"
+  ],
+  "enabledManagers": ["gomod", "github-actions", "custom.regex"],
+  "postUpdateOptions": ["gomodTidy"],
+  "customManagers": [
+    {
+      "description": "Tool versions in workflows and scripts, below a renovate comment",
+      "customType": "regex",
+      "managerFilePatterns": ["/^\\.github/workflows/.+\\.yaml$/", "/^scripts/.+\\.sh$/"],
+      "matchStrings": [
+        "# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)\\s*\\n\\s*.+?[:=]\\s*(?<currentValue>\\S+)"
+      ]
+    }
+  ]
+}

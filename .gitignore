@@ -1,0 +1,7 @@
+.env
+.DS_Store
+*.bak
+/bin/
+/rendered/
+/dist/
+/third_party/licenses/
