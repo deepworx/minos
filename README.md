@@ -38,7 +38,7 @@ Documentation:
    shasum -a 256 --check --ignore-missing minos_<version>_checksums.txt    # macOS
    ```
 
-   Once build attestations are enabled for the releases, you can also check where an archive was built:
+   You can also check where an archive was built:
 
    ```sh
    gh attestation verify <archive> --repo deepworx/minos
