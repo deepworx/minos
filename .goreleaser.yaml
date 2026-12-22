@@ -34,3 +34,21 @@ release:
   draft: false
   use_existing_draft: true
   mode: keep-existing
+
+homebrew_casks:
+  - repository:
+      owner: deepworx
+      name: homebrew-tap
+      token: "{{ .Env.TAP_GITHUB_TOKEN }}"
+    commit_author:
+      use_github_app_token: true
+    homepage: https://github.com/deepworx/minos
+    description: Render Talos machine configs and roll them out node by node
+    license: Apache-2.0
+    hooks:
+      post:
+        # The binaries are not signed, so Gatekeeper would block them.
+        install_steps: |
+          on_macos do
+            run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{ .StagedPath }}/minos"]
+          end
